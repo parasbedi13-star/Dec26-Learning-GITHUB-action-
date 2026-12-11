@@ -5,6 +5,10 @@ on:
     branches:
     - main
     # - release/*
+
+permissions:
+  id-token: write
+  contents: read
     
 jobs:
   my_job1:
@@ -16,4 +20,20 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+
+      - name: Login process OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }} 
+
+      - name: Terraform install 
+        uses: hashicorp/setup-terraform@v4
+      -  run: |
+              terraform init
+              terraform fmt
+              terraform plan 
+              terraform validate
+              terraform apply -auto-approve 
 
