@@ -8,12 +8,12 @@ on:
     
 jobs:
   my_job1:
-  name: My first Job
-  runs-on: ubuntu-22.04
+    name: My first Job
+    runs-on: ubuntu-22.04
 
 
-  steps:
-    - name: Checkout code
-    uses: actions/checkout@v4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
 
